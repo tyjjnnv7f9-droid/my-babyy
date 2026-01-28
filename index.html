@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rasmalai 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ffd6e8,#fff1f7,#fffaf0);
+  color:#ff4d88;
+  overflow:hidden;
+}
+.screen{
+  height:100vh;
+  width:100vw;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:24px;
+  text-align:center;
+}
+.screen.active{display:flex}
+h1,h2{font-family:'Pacifico',cursive}
+p{font-size:18px;margin:6px 0}
+button,input{
+  padding:14px 26px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  margin-top:18px;
+}
+button{
+  background:#ff4d88;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 8px 18px rgba(0,0,0,.2);
+}
+button:hover{transform:scale(1.05)}
+input{text-align:center}
+.yes{animation:pulse 1.2s infinite}
+.no{background:#ddd;color:#333;position:absolute}
+
+/* Hearts */
+.hearts{position:fixed;inset:0;pointer-events:none}
+.heart{
+  position:absolute;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1}
+  to{transform:translateY(-10vh);opacity:0}
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+/* Music button */
+.music{
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  background:white;
+  color:#ff4d88;
+  padding:10px 16px;
+  border-radius:40px;
+  box-shadow:0 6px 14px rgba(0,0,0,.2);
+  cursor:pointer;
+  z-index:9;
+}
+
+/* Countdown */
+.countdown{font-size:22px;font-weight:600}
+
+/* Hidden message */
+.hidden{
+  display:none;
+  font-size:22px;
+  margin-top:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<!-- 🎶 Music -->
+<audio id="music" loop>
+  <!-- Add your own romantic MP3 if you want -->
+</audio>
+<div class="music" onclick="toggleMusic()">💖 Play our song 🎶</div>
+
+<!-- 🔐 Password Screen -->
+<div class="screen active">
+  <h1>Only Rasmalai can unlock this 💌</h1>
+  <input type="password" id="pass" placeholder="Hint: when we started dating 💖">
+  <button onclick="checkPass()">Unlock 💕</button>
+  <p id="err" style="color:red"></p>
+</div>
+
+<!-- ⏳ Countdown -->
+<div class="screen">
+  <h1>Together From 💕</h1>
+  <div class="countdown" id="days"></div>
+  <p>And counting forever…</p>
+  <button onclick="next()">Continue 💌</button>
+</div>
+
+<!-- 💕 Intro -->
+<div class="screen">
+  <h1>Hey Rasmalai 💕</h1>
+  <p>Yes you… the sweetest dessert in my life 🍰</p>
+  <p>I made something just for you 👀💖</p>
+  <button onclick="next()">Continue, Rasmalai 💌</button>
+</div>
+
+<!-- 😌 Inside Joke -->
+<div class="screen">
+  <h2>Warning ⚠️</h2>
+  <p>This website contains excessive love,</p>
+  <p>bad flirting, and unlimited Rasmalai cravings 😌</p>
+  <p>Side effects may include smiling nonstop and missing me.</p>
+  <button onclick="next()">I’m still here 😏</button>
+</div>
+
+<!-- 😏 Dirty Tease -->
+<div class="screen">
+  <p><b>Quick confession 😏</b></p>
+  <p>You’re the reason my thoughts are never innocent anymore 🙈💋</p>
+  <p>Cute? Yes. Dangerous? Also yes.</p>
+  <button onclick="next()">Okay okay… next 😆</button>
+</div>
+
+<!-- 🍕 Question -->
+<div class="screen">
+  <h2>What is my favourite snack? 😋</h2>
+  <button onclick="wrong()">Pizza</button>
+  <button onclick="wrong()">Pasta</button>
+  <button onclick="wrong()">Waffle</button>
+  <button onclick="correct()">You🎀</button>
+  <p id="ans"></p>
+</div>
+
+<!-- 💘 Question -->
+<div class="screen">
+  <h1>So Rasmalai…</h1>
+  <h2>Will you be my Valentine? 💘</h2>
+  <button class="yes" onclick="yes()">YES 💖</button>
+  <button class="no" onmouseover="runNo()">NO 😶</button>
+</div>
+
+<!-- 🎉 Final -->
+<div class="screen">
+  <h1>YAYYY 😍💞</h1>
+  <p>Officially mine this Valentine’s 💖</p>
+  <p>Happy Valentine’s Day, my Rasmalai 🍰💕</p>
+  <button onclick="reveal()">Tap for surprise 👀</button>
+  <div class="hidden" id="secret">I love you my baby🎀💕🧿</div>
+</div>
+
+<script>
+let s=document.querySelectorAll('.screen'),i=0;
+
+function next(){s[i].classList.remove('active');i++;s[i].classList.add('active')}
+function checkPass(){
+  let p=document.getElementById('pass').value;
+  if(p==="17/05/2025") next();
+  else document.getElementById('err').innerText="Nice try 😌 This love is protected.";
+}
+
+function wrong(){document.getElementById('ans').innerText="Wrong 😌 Try again, Rasmalai."}
+function correct(){
+  document.getElementById('ans').innerText="Correct 😍 Obviously it’s YOU.";
+  for(let i=0;i<25;i++)heart();
+}
+
+function runNo(){
+  let b=document.querySelector('.no');
+  b.style.top=Math.random()*80+'vh';
+  b.style.left=Math.random()*80+'vw';
+}
+
+function yes(){next();for(let i=0;i<40;i++)heart()}
+function reveal(){document.getElementById('secret').style.display="block"}
+
+function heart(){
+  let h=document.createElement('div');
+  h.className='heart';
+  h.innerText='💖';
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=18+Math.random()*20+'px';
+  document.querySelector('.hearts').appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+setInterval(heart,600);
+
+function toggleMusic(){
+  let m=document.getElementById('music');
+  m.paused?m.play():m.pause();
+}
+
+// Countdown
+let start=new Date("2025-05-17");
+let now=new Date();
+let days=Math.floor((now-start)/(1000*60*60*24));
+document.getElementById("days").innerText=`Together for ${days} days 💕`;
+</script>
+
+</body>
+</html>
